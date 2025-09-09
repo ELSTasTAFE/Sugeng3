@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sugeng’s Story – Part 3 (Self-Marking Activities)</title>
+<style>
+  :root {
+    --w-third: clamp(220px, 33%, 420px);
+    --ok: #1b9e3c;
+    --no: #c62828;
+    --muted: #6b7280;
+    --ink: #111827;
+    --card: #ffffff;
+    --bg: #f8fafc;
+    --hint: #374151;
+  }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 0 0 4rem 0;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 1.25rem 1.25rem 1.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    margin-block: 1rem;
+  }
+  h1, h2, h3 {
+    line-height: 1.2;
+    margin: 0 0 .5rem 0;
+  }
+  h1 { font-size: clamp(1.4rem, 2vw + 1rem, 2rem); }
+  h2 { font-size: clamp(1.2rem, 1.5vw + .9rem, 1.4rem); margin-top: .75rem; }
+  p { margin: .5rem 0; }
+  .story { color: #111; }
+  .muted { color: var(--muted); }
+  .illus {
+    max-width: 320px;
+    margin: .25rem 0 1rem;
+  }
+  .bank {
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: .75rem 1rem;
+    font-size: .95rem;
+  }
+  .controls {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .75rem;
+  }
+  button {
+    appearance: none;
+    border: 1px solid #d1d5db;
+    background: #111827;
+    color: white;
+    border-radius: 12px;
+    padding: .55rem .9rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button.secondary {
+    background: white;
+    color: #111827;
+  }
+  button[disabled] {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+  .result {
+    margin-top: .5rem;
+    font-weight: 600;
+  }
+  .ok { color: var(--ok); }
+  .no { color: var(--no); }
+  select, input[type="text"] {
+    width: var(--w-third);
+    max-width: 100%;
+    padding: .5rem .6rem;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    margin: .3rem 0;
+    font-size: 1rem;
+    background: white;
+  }
+  .row { margin: .3rem 0; }
+  .q {
+    margin: .4rem 0 .2rem;
+    font-weight: 600;
+  }
+  .mcq .option {
+    margin: .25rem 0;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .8rem;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    color: var(--hint);
+    margin-left: .5rem;
+  }
+  .mark {
+    margin-left: .4rem;
+    font-weight: 700;
+  }
+  .correct { color: var(--ok); }
+  .incorrect { color: var(--no); }
+  .hidden { display: none !important; }
+  .hint {
+    font-size: .9rem;
+    color: var(--hint);
+    margin-top: .25rem;
+  }
+  .hr {
+    border-top: 1px solid #e5e7eb;
+    margin: .75rem 0 1rem;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <h1>Sugeng’s Story – Part 3</h1>
+      <p class="muted">From the sequence where Sugeng works for Edy in the town.</p>
+      <!-- Simple inline illustration (SVG) -->
+      <svg class="illus" viewBox="0 0 420 180" role="img" aria-label="Simple drawing of a street market with stalls and a car mirror">
+        <rect x="0" y="0" width="420" height="180" fill="#eef2ff" />
+        <rect x="20" y="90" width="110" height="60" rx="8" fill="#c7d2fe"/>
+        <rect x="30" y="70" width="90" height="25" rx="6" fill="#93c5fd"/>
+        <rect x="160" y="90" width="110" height="60" rx="8" fill="#fde68a"/>
+        <rect x="170" y="70" width="90" height="25" rx="6" fill="#fca5a5"/>
+        <rect x="300" y="95" width="90" height="40" rx="20" fill="#d1fae5"/>
+        <circle cx="320" cy="115" r="6" fill="#10b981"/>
+        <rect x="350" y="105" width="25" height="8" rx="3" fill="#6b7280"/> <!-- car mirror -->
+      </svg>
+
+      <div class="story">
+        <h2>The Story (Part 3)</h2>
+        <p>
+          The next day Edy gave him his first job. He went with Kardi to eating places. Kardi was his friend now. 
+          They cleaned people's shoes. They had to give half of the money to Edy. They kept the rest for themselves. 
+          Sugeng was happier, but he wanted to be with his family.
+        </p>
+        <p>
+          After a few days Edy gave him some newspapers to sell. Sugeng worked with Yanto. They tried to sell the 
+          newspapers for a lot of money. They could sell the newspapers for fifty rupiahs and they could still have 
+          some money for themselves. But they always asked for one hundred rupiahs. Sometimes people gave them a hundred. 
+          When this happened Sugeng and Yanto had a big meal.
+        </p>
+        <p>
+          Yanto's mother and father were dead. He lived in his brother's house. Sugeng sometimes went there to sleep. 
+          On other nights he slept under a bridge.
+        </p>
+        <p>
+          One day when Sugeng was on the street with his newspapers, a man walked past. Sugeng looked at him. 
+          “That's my father,” thought Sugeng. He ran after the man. The man walked into a busy shop. Sugeng could not see him. 
+          He waited outside and he looked at every face. Then he saw the man again. The man came nearer. Sugeng ran to him. 
+          “Father!” he cried. The man looked down at him. Sugeng stopped. It was not his father. Sugeng felt very sad. 
+          He walked slowly away. “My father and mother are dead,” he thought. “I am alone now.”
+        </p>
+        <p>
+          The next morning, Edy said to Sugeng, “Come with us. We've got another job.” Sugeng, Kardi, Edy and Yanto went into a shop. 
+          Edy said to the man in the shop, “I want to see some knives.” The man went to get some knives and he showed them to Edy. 
+          Edy talked to the man and they looked at the knives. Kardi went near the back of the shop. The man could not see Kardi there, 
+          but Sugeng watched him. Kardi took something and put it under his shirt. “These knives are too expensive,” said Edy. 
+          “I'll look in another shop.” And they all walked out of the shop.
+        </p>
+        <p>
+          “Have you got it?” Edy asked. Kardi pulled out a screwdriver from under his shirt. He gave it to Edy. “Good,” said Edy. 
+          “But you didn't give the man any money for it,” said Sugeng. Edy just laughed. Sugeng did not say anything more, but he did not feel very happy.
+        </p>
+        <p>
+          They walked to the market. In front of the market, Edy said, “Kardi, Yanto, you know what to do. Sugeng, you stay with me. 
+          Watch what they do. You can learn a lot from these boys.”
+        </p>
+        <p>
+          Kardi and Yanto walked among the people in front of the market. They walked near a woman with a bag. 
+          Kardi pushed her a little, and Yanto pulled her bag. The woman held on to her bag. She called out loudly. 
+          People turned to look at her. “Someone tried to take my bag!” she said. Kardi and Yanto laughed. They ran down the street. 
+          Some people called “Stop! Stop!” Others ran after them. But Kardi and Yanto were too fast. Everyone in the street looked at 
+          Kardi and Yanto and at the woman. Edy said to Sugeng, “Now, no one is watching us.” He walked to a car. He took the screwdriver 
+          and he began to take the small mirror off the side of the car. Sugeng was very surprised.
+        </p>
+        <p>
+          “What are you doing, Edy?” he said. Then a man came to the car. He saw Edy and Sugeng. “Hey, that's my car. 
+          What are you doing with my mirror?” Edy turned. He gave the screwdriver to Sugeng. “Run!” said Edy, and he ran 
+          quickly among the people in front of the market. At first, Sugeng was too surprised to run. But then he tried to follow Edy. 
+          It was too late. He felt a hand on his arm.
+        </p>
+      </div>
+    </header>
+
+    <!-- Activity 1: Vocabulary Matching (dropdowns, randomized definitions) -->
+    <section class="card" id="match">
+      <h2>Activity 1 – Vocabulary Matching</h2>
+      <p class="hint">Choose the best meaning for each word or phrase from the story.</p>
+      <div id="match-rows"></div>
+      <div class="controls">
+        <button id="match-check">Check Answers</button>
+        <button id="match-show" class="secondary hidden">Show Correct Answers</button>
+      </div>
+      <div id="match-result" class="result" aria-live="polite"></div>
+      <div class="hr"></div>
+      <div class="bank"><strong>Words:</strong> screwdriver, mirror, market, newspapers, bag, leader, clean shoes, ask for (money)</div>
+    </section>
+
+    <!-- Activity 2: Gapfill -->
+    <section class="card" id="gap">
+      <h2>Activity 2 – Gapfill</h2>
+      <p class="hint">Type the missing words from the story. Spelling counts. (Word bank below.)</p>
+
+      <div class="row">
+        1) Sugeng’s first job was to <input type="text" class="gf" data-answer="clean shoes|clean people’s shoes|clean peoples shoes"> with Kardi.
+      </div>
+      <div class="row">
+        2) Later, he sold <input type="text" class="gf" data-answer="newspapers"> with Yanto.
+      </div>
+      <div class="row">
+        3) They sometimes asked for one hundred rupiahs to get more <input type="text" class="gf" data-answer="money">.
+      </div>
+      <div class="row">
+        4) On some nights, Sugeng slept under a <input type="text" class="gf" data-answer="bridge">.
+      </div>
+      <div class="row">
+        5) In the shop, Kardi hid a <input type="text" class="gf" data-answer="screwdriver"> under his shirt.
+      </div>
+      <div class="row">
+        6) At the <input type="text" class="gf" data-answer="market">, Kardi and Yanto made a distraction.
+      </div>
+      <div class="row">
+        7) Edy tried to take a car’s side <input type="text" class="gf" data-answer="mirror"> using the tool.
+      </div>
+      <div class="row">
+        8) A woman shouted because someone tried to take her <input type="text" class="gf" data-answer="bag">.
+      </div>
+      <div class="controls">
+        <button id="gap-check">Check Answers</button>
+        <button id="gap-show" class="secondary hidden">Show Correct Answers</button>
+      </div>
+      <div id="gap-result" class="result" aria-live="polite"></div>
+      <div class="hr"></div>
+      <div class="bank"><strong>Word bank:</strong> clean shoes, newspapers, money, bridge, screwdriver, market, mirror, bag</div>
+    </section>
+
+    <!-- Activity 3: Comprehension MCQs -->
+    <section class="card mcq" id="mcq">
+      <h2>Activity 3 – Comprehension Questions</h2>
+      <p class="hint">Choose the best answer. (Questions use simple synonyms.)</p>
+
+      <div class="q">1) What was Sugeng’s first <em>task</em> for Edy?</div>
+      <div class="option"><label><input type="radio" name="q1" value="A"> Selling fruit at the market</label></div>
+      <div class="option"><label><input type="radio" name="q1" value="B"> Cleaning people’s shoes</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q1" value="C"> Watching the shop at night</label></div>
+
+      <div class="q">2) Why did Sugeng and Yanto sometimes have a big meal?</div>
+      <div class="option"><label><input type="radio" name="q2" value="A"> They sold newspapers for one hundred rupiahs</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q2" value="B"> They found money in the street</label></div>
+      <div class="option"><label><input type="radio" name="q2" value="C"> They cleaned more cars</label></div>
+
+      <div class="q">3) Where did Sugeng sleep on some nights?</div>
+      <div class="option"><label><input type="radio" name="q3" value="A"> In a hotel</label></div>
+      <div class="option"><label><input type="radio" name="q3" value="B"> Under a bridge</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q3" value="C"> In the newspaper shop</label></div>
+
+      <div class="q">4) In the shop, what did Kardi quietly take?</div>
+      <div class="option"><label><input type="radio" name="q4" value="A"> A small knife</label></div>
+      <div class="option"><label><input type="radio" name="q4" value="B"> A screwdriver</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q4" value="C"> A mirror</label></div>
+
+      <div class="q">5) At the market, how did Edy try to use the tool?</div>
+      <div class="option"><label><input type="radio" name="q5" value="A"> To fix a bicycle</label></div>
+      <div class="option"><label><input type="radio" name="q5" value="B"> To remove a car’s side mirror</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q5" value="C"> To open a strong door</label></div>
+
+      <div class="q">6) What happened when the car owner arrived?</div>
+      <div class="option"><label><input type="radio" name="q6" value="A"> He thanked Edy for helping</label></div>
+      <div class="option"><label><input type="radio" name="q6" value="B"> He shouted and came towards them</label></div> <!-- correct -->
+      <div class="option"><label><input type="radio" name="q6" value="C"> He gave them some money</label></div>
+
+      <div class="controls">
+        <button id="mcq-check">Check Answers</button>
+        <button id="mcq-show" class="secondary hidden">Show Correct Answers</button>
+      </div>
+      <div id="mcq-result" class="result" aria-live="polite"></div>
+    </section>
+  </div>
+
+<script>
+/* Utility */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Activity 1: Vocabulary Matching */
+(function initMatching(){
+  const rowsEl = document.getElementById('match-rows');
+
+  // Items: term + definition (definitions never include the word itself)
+  const items = [
+    {term: "screwdriver", def: "a hand tool used to turn screws"},
+    {term: "mirror", def: "a piece of glass that shows your reflection"},
+    {term: "market", def: "a place where many people buy and sell things"},
+    {term: "newspapers", def: "printed pages with daily news to read"},
+    {term: "bag", def: "something to carry things in"},
+    {term: "leader", def: "the person in charge of a group"},
+    {term: "clean shoes", def: "to brush and shine footwear"},
+    {term: "ask for (money)", def: "to request coins or notes from someone"}
+  ];
+
+  const defs = shuffle(items.map((it, i) => ({id: i, text: it.def})));
+
+  function makeRow(it, idx) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const label = document.createElement('label');
+    label.innerHTML = `<span class="q">${idx+1}) <strong>${it.term}</strong></span><span class="badge">choose meaning</span><br/>`;
+    const sel = document.createElement('select');
+    sel.setAttribute('data-correct', String(items.findIndex(x => x.term === it.term)));
+
+    // Placeholder
+    const ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = '— select meaning —';
+    sel.appendChild(ph);
+
+    // Randomized options
+    defs.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = String(d.id);
+      opt.textContent = d.text;
+      sel.appendChild(opt);
+    });
+
+    label.appendChild(sel);
+    const mark = document.createElement('span');
+    mark.className = 'mark';
+    row.appendChild(label);
+    row.appendChild(mark);
+    return row;
+  }
+
+  items.forEach((it, i) => rowsEl.appendChild(makeRow(it, i)));
+
+  // Check logic
+  document.getElementById('match-check').addEventListener('click', () => {
+    const selects = rowsEl.querySelectorAll('select');
+    let correct = 0;
+    selects.forEach(sel => {
+      const mark = sel.parentElement.parentElement.querySelector('.mark');
+      const correctId = sel.getAttribute('data-correct');
+      if (sel.value && sel.value === correctId) {
+        correct++;
+        mark.textContent = '✓';
+        mark.className = 'mark correct';
+      } else {
+        mark.textContent = '✗';
+        mark.className = 'mark incorrect';
+      }
+    });
+    const res = document.getElementById('match-result');
+    res.innerHTML = `Score: <span class="${correct===selects.length?'ok':'no'}">${correct} / ${selects.length}</span>`;
+    document.getElementById('match-show').classList.remove('hidden');
+  });
+
+  // Show answers
+  document.getElementById('match-show').addEventListener('click', () => {
+    const selects = rowsEl.querySelectorAll('select');
+    selects.forEach(sel => {
+      const correctId = sel.getAttribute('data-correct');
+      sel.value = correctId;
+      const mark = sel.parentElement.parentElement.querySelector('.mark');
+      mark.textContent = '✓';
+      mark.className = 'mark correct';
+    });
+  });
+})();
+
+/* Activity 2: Gapfill */
+(function initGapfill(){
+  const inputs = Array.from(document.querySelectorAll('#gap .gf'));
+
+  function normalise(s) {
+    return s.trim().toLowerCase()
+      .replace(/[’']/g, "'")
+      .replace(/\s+/g, ' ');
+  }
+
+  function check() {
+    let correct = 0;
+    inputs.forEach(inp => {
+      const ansList = inp.getAttribute('data-answer').split('|').map(a => normalise(a));
+      const val = normalise(inp.value || '');
+      const markEl = inp.nextElementSibling && inp.nextElementSibling.classList && inp.nextElementSibling.classList.contains('mark')
+        ? inp.nextElementSibling
+        : (() => {
+            const m = document.createElement('span');
+            m.className = 'mark';
+            inp.insertAdjacentElement('afterend', m);
+            return m;
+          })();
+      if (val && ansList.includes(val)) {
+        correct++;
+        markEl.textContent = ' ✓';
+        markEl.className = 'mark correct';
+      } else {
+        markEl.textContent = ' ✗';
+        markEl.className = 'mark incorrect';
+      }
+    });
+    const res = document.getElementById('gap-result');
+    res.innerHTML = `Score: <span class="${correct===inputs.length?'ok':'no'}">${correct} / ${inputs.length}</span>`;
+    document.getElementById('gap-show').classList.remove('hidden');
+  }
+
+  function showAnswers() {
+    inputs.forEach(inp => {
+      const first = inp.getAttribute('data-answer').split('|')[0];
+      inp.value = first;
+      const m = inp.nextElementSibling && inp.nextElementSibling.classList && inp.nextElementSibling.classList.contains('mark')
+        ? inp.nextElementSibling
+        : (() => {
+            const mm = document.createElement('span');
+            mm.className = 'mark';
+            inp.insertAdjacentElement('afterend', mm);
+            return mm;
+          })();
+      m.textContent = ' ✓';
+      m.className = 'mark correct';
+    });
+    const res = document.getElementById('gap-result');
+    res.textContent = 'Answers shown.';
+  }
+
+  document.getElementById('gap-check').addEventListener('click', check);
+  document.getElementById('gap-show').addEventListener('click', showAnswers);
+})();
+
+/* Activity 3: MCQ */
+(function initMCQ(){
+  const key = { q1: 'B', q2: 'A', q3: 'B', q4: 'B', q5: 'B', q6: 'B' };
+
+  function check() {
+    let total = 0, correct = 0;
+    Object.keys(key).forEach(q => {
+      total++;
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      const isRight = sel && sel.value === key[q];
+      const group = document.querySelectorAll(`input[name="${q}"]`);
+      // add/toggle per-question mark
+      const lastOption = group[group.length - 1].parentElement.parentElement;
+      let mark = lastOption.querySelector('.mark');
+      if (!mark) {
+        mark = document.createElement('span');
+        mark.className = 'mark';
+        lastOption.appendChild(mark);
+      }
+      if (isRight) {
+        correct++;
+        mark.textContent = ' ✓';
+        mark.className = 'mark correct';
+      } else {
+        mark.textContent = ' ✗';
+        mark.className = 'mark incorrect';
+      }
+    });
+    const res = document.getElementById('mcq-result');
+    res.innerHTML = `Score: <span class="${correct===total?'ok':'no'}">${correct} / ${total}</span>`;
+    document.getElementById('mcq-show').classList.remove('hidden');
+  }
+
+  function showAnswers() {
+    Object.keys(key).forEach(q => {
+      const val = key[q];
+      const toCheck = document.querySelector(`input[name="${q}"][value="${val}"]`);
+      if (toCheck) toCheck.checked = true;
+    });
+    // re-check to display all ticks
+    document.getElementById('mcq-check').click();
+    document.getElementById('mcq-result').textContent = 'Answers shown.';
+  }
+
+  document.getElementById('mcq-check').addEventListener('click', check);
+  document.getElementById('mcq-show').addEventListener('click', showAnswers);
+})();
+</script>
+</body>
+</html>
